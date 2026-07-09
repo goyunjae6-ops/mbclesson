@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      :root {
+        --move: calc(100% - 300px);
+      }
+      * {
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        background-color: green;
+      }
+      .ball {
+        z-index: 5;
+        width: 200px;
+        animation: cup 5s infinite alternate;
+        position: absolute;
+      }
+      .goal {
+        width: 300px;
+        position: absolute;
+        right: 0;
+        bottom: 0;
+      }
+      
+      @keyframes cup {
+        0% {
+          left: 0;
+          transform: rotate(0deg);
+        }
+        50% {
+          left: var(--move);
+          top: 0;
+        }
+        100% {
+          transform: rotate(720deg);
+          left: var(--move);
+          top: var(--move);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <img src="./img/Soccer Ball.png" alt="" class="ball" />
+    <img src="./img/Soccer Goal.png" alt="" class="goal" />
+    <img src="./img/ground.png" alt="" class="ground" />
+  </body>
+</html>

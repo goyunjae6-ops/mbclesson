@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+<!--     <h1>짝수/홀수 판별</h1>
+    <p>숫자를 입력하면 switch문으로 짝수인지 홀수인지 판별합니다.</p>
+
+    <label for="numberInput">숫자 입력:</label>
+    <input type="number" id="numberInput" placeholder="숫자를 입력하세요" />
+    <button id="checkButton">판별</button>
+
+    <p id="result"></p>
+
+    <script>
+      const numberInput = document.getElementById("numberInput");
+      const checkButton = document.getElementById("checkButton");
+      const result = document.getElementById("result");
+
+      checkButton.addEventListener("click", () => {
+        const value = Number(numberInput.value);
+        if (Number.isNaN(value)) {
+          result.textContent = "숫자를 입력해주세요.";
+          return;
+        }
+
+        switch (value % 2) {
+          case 0:
+            result.textContent = `${value}는 짝수입니다.`;
+            break;
+          case 1:
+          case -1:
+            result.textContent = `${value}는 홀수입니다.`;
+            break;
+          default:
+            result.textContent = "올바른 숫자를 입력해주세요.";
+        }
+      });
+    </script> -->
+    <!-- 입력받은 숫자가 짝수인지 홀수인지 판별하는 프로그램 switch-->
+     <script>
+        const input = prompt("숫자를 입력하세요")
+
+        switch (Number(input) % 2) {
+            case 0 : alert('짝수입니다');
+            break;
+            case 1 : alert('홀수입니다');
+            break;
+            default : alert('숫자가 아닙니다');
+            break;
+        }
+     </script>
+  </body>
+</html>

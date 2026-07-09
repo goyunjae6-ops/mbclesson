@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>피그마 반입용 CJ제일제당 리뉴얼 무드보드 에셋 키트</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Pretendard & Fonts -->
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        @font-face {
+            font-family: 'GmarketSansBold';
+            src: url('https://fastly.jsdelivr.net/gh/projectnoonnu/noonfonts_one@1.0/GmarketSansBold.woff') format('woff');
+            font-weight: 700;
+        }
+
+        body {
+            font-family: 'Pretendard', sans-serif;
+            background-color: #0b0c0e;
+            color: #e2e8f0;
+        }
+
+        .font-gmarket {
+            font-family: 'GmarketSansBold', sans-serif;
+        }
+
+        .font-montserrat {
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        /* 프리미엄 노이즈 효과 */
+        .noise-bg {
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3e%3cfilter id='noiseFilter'%3e%3cturbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3e%3c/filter%3e%3crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.035'/%3e%3c/svg%3e");
+        }
+
+        /* 커스텀 토스트 메시지 애니메이션 */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translate(-50%, 20px);
+            }
+            to {
+                opacity: 1;
+                transform: translate(-50%, 0);
+            }
+        }
+
+        .toast-active {
+            animation: fadeInUp 0.3s forwards;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between p-6 md:p-12 noise-bg relative">
+
+    <!-- 글로벌 프리미엄 헤더 영역 -->
+    <header class="w-full max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8 border-b border-neutral-800/80 pb-6 relative z-10">
+        <div>
+            <div class="flex items-center gap-2 mb-2">
+                <span class="bg-[#FF7E67] text-white text-[9px] font-extrabold px-2.5 py-0.5 rounded-full tracking-widest uppercase font-montserrat">Figma Vector Bridge</span>
+                <span class="text-neutral-500 text-xs font-bold font-montserrat">Ver 1.0</span>
+            </div>
+            <h1 class="text-2xl font-gmarket text-white">피그마(Figma) 다이렉트 무드보드 벡터 에셋 익스포터</h1>
+            <p class="text-xs text-neutral-400 mt-1">윤재야, 원하는 요소를 클릭해서 복사한 후 피그마 빈 캔버스에 <strong class="text-[#FF7E67]">Ctrl+V</strong>를 누르면 즉시 편집 가능한 레이어로 붙여넣어져!</p>
+        </div>
+        <div class="flex items-center gap-3">
+            <span class="text-xs text-neutral-400 font-semibold bg-neutral-900 px-4 py-2 rounded-full border border-neutral-800/60">
+                🎨 Theme: <strong class="text-[#FF7E67]">Natural Mild & Warm</strong>
+            </span>
+        </div>
+    </header>
+
+    <!-- 메인 컨텐츠 영역 -->
+    <main class="w-full max-w-6xl mx-auto flex-1 grid grid-cols-12 gap-8 items-start relative z-10">
+        
+        <!-- 왼쪽: 피그마 반입 설명 가이드 카드 -->
+        <section class="col-span-12 lg:col-span-4 flex flex-col gap-6">
+            <div class="bg-neutral-900/90 border border-neutral-800/80 rounded-2xl p-6 shadow-xl">
+                <h3 class="text-base font-gmarket text-[#FF7E67] mb-4 flex items-center gap-2">
+                    <span>💡</span> 피그마로 가져가는 마법의 사용법
+                </h3>
+                <ol class="space-y-4 text-xs text-neutral-300 leading-relaxed font-medium">
+                    <li class="flex gap-3 items-start">
+                        <span class="w-5 h-5 rounded-full bg-[#2D6A4F] text-white flex items-center justify-center font-bold text-[10px] shrink-0 mt-0.5">1</span>
+                        <div>
+                            <strong class="text-white block mb-0.5">원하는 비주얼 에셋 탐색</strong>
+                            우측 카탈로그에서 필요한 컬러 스와치, 패턴, 컴포넌트 프레임을 선택해봐.
+                        </div>
+                    </li>
+                    <li class="flex gap-3 items-start">
+                        <span class="w-5 h-5 rounded-full bg-[#2D6A4F] text-white flex items-center justify-center font-bold text-[10px] shrink-0 mt-0.5">2</span>
+                        <div>
+                            <strong class="text-white block mb-0.5">"피그마 벡터 복사" 버튼 클릭</strong>
+                            클릭하는 순간 복잡한 SVG 벡터 코드가 클립보드에 피그마 규격으로 자동 인코딩되어 저장돼.
+                        </div>
+                    </li>
+                    <li class="flex gap-3 items-start">
+                        <span class="w-5 h-5 rounded-full bg-[#2D6A4F] text-white flex items-center justify-center font-bold text-[10px] shrink-0 mt-0.5">3</span>
+                        <div>
+                            <strong class="text-white block mb-0.5">피그마(Figma)에서 붙여넣기(Ctrl+V)</strong>
+                            웹 브라우저를 켠 채로 피그마 디자인 파일로 넘어가서 그냥 붙여넣으면 온전한 패스(Path) 레이어로 복사 완료!
+                        </div>
+                    </li>
+                </ol>
+                <div class="mt-6 pt-5 border-t border-neutral-800/60 text-[10px] text-neutral-400">
+                    <span class="font-bold text-[#2D6A4F] block mb-1">■ 벡터 검증 정보 (SVG Standard)</span>
+                    모든 에셋은 피그마의 SVG 파서(Parser) 기준 규격을 완벽하게 충족하며, 결합된 컴포넌트는 피그마 내에서 언제든 그룹을 풀고(Ungroup) 개별 분해 및 색상 변경이 가능합니다.
+                </div>
+            </div>
+
+            <!-- 전체 16:9 가로 레이아웃 가이드 통째로 복사하기 -->
+            <div class="bg-neutral-900/90 border border-neutral-800/80 rounded-2xl p-6 shadow-xl text-left">
+                <span class="text-[9px] font-montserrat font-extrabold tracking-widest text-[#FF7E67] uppercase block mb-1">Master Template Frame</span>
+                <h4 class="text-sm font-gmarket text-white mb-2">무드보드 전체 16:9 프레임 한 번에 복사</h4>
+                <p class="text-[11px] text-neutral-400 leading-relaxed mb-4">
+                    격자 및 메인 구역 가이드라인이 심겨있는 전체 1200x675px 규격의 16:9 빈 스토리보드 슬라이드 대지를 피그마로 한 번에 가져가서 작업의 시작 프레임으로 활용해봐.
+                </p>
+                <button onclick="copyToFigma('svg-master-frame')" class="w-full bg-[#FF7E67] hover:bg-[#ff6950] text-white font-gmarket text-xs py-3 rounded-xl transition-all duration-300 shadow-md shadow-[#FF7E67]/10 flex items-center justify-center gap-2 cursor-pointer">
+                    <span>✨</span> 전체 16:9 마스터 대지 복사하기
+                </button>
+            </div>
+        </section>
+
+        <!-- 오른쪽: 복사 가능한 실제 무드보드 벡터 컴포넌트 목록 -->
+        <section class="col-span-12 lg:col-span-8 grid grid-cols-1 md:grid-cols-2 gap-6">
+
+            <!-- 에셋 1: 4색 정밀 컬러 Palette 시스템 -->
+            <div class="bg-[#121316] border border-neutral-800 rounded-2xl p-4 flex flex-col justify-between hover:border-neutral-700 transition-all shadow-sm">
+                <div class="flex justify-between items-center mb-3">
+                    <span class="text-[9px] font-montserrat font-extrabold tracking-widest text-[#FF7E67]">ASSET 01 - COLOR PALETTE</span>
+                    <button onclick="copyToFigma('svg-color-chips')" class="text-[10px] bg-[#2D6A4F] text-white hover:bg-emerald-800 font-gmarket px-3 py-1.5 rounded-lg transition-all cursor-pointer">피그마 벡터 복사</button>
+                </div>
+                <!-- 뷰 영역 -->
+                <div class="bg-[#F9F8F6] rounded-xl p-6 flex justify-center items-center min-h-[140px] border border-neutral-200/40">
+                    <svg id="svg-color-chips" width="240" height="80" viewBox="0 0 240 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Milky White chip -->
+                        <rect x="0" y="0" width="50" height="50" rx="8" fill="#FDFDFD" stroke="#D1D5DB" stroke-width="1.5"/>
+                        <text x="25" y="65" fill="#374151" font-size="7.5" font-family="Montserrat" font-weight="bold" text-anchor="middle">#FDFDFD</text>
+                        <!-- Forest Green chip -->
+                        <rect x="60" y="0" width="50" height="50" rx="8" fill="#2D6A4F"/>
+                        <text x="85" y="65" fill="#9CA3AF" font-size="7.5" font-family="Montserrat" font-weight="bold" text-anchor="middle">#2D6A4F</text>
+                        <!-- Sunset Peach chip -->
+                        <rect x="120" y="0" width="50" height="50" rx="8" fill="#FF7E67"/>
+                        <text x="145" y="65" fill="#9CA3AF" font-size="7.5" font-family="Montserrat" font-weight="bold" text-anchor="middle">#FF7E67</text>
+                        <!-- Slate Gray chip -->
+                        <rect x="180" y="0" width="50" height="50" rx="8" fill="#4A5568"/>
+                        <text x="205" y="65" fill="#9CA3AF" font-size="7.5" font-family="Montserrat" font-weight="bold" text-anchor="middle">#4A5568</text>
+                    </svg>
+                </div>
+                <p class="text-[10px] text-neutral-500 mt-2 text-left leading-relaxed"><strong>내추럴 마일드 웜 컬러칩 4선:</strong> 복사 후 붙여넣으면 원형이나 사각형 형태의 온전한 4가지 채우기 레이어로 들어옵니다.</p>
+            </div>
+
+            <!-- 에셋 2: 오가닉 식재료 유기적 곡선 패턴 -->
+            <div class="bg-[#121316] border border-neutral-800 rounded-2xl p-4 flex flex-col justify-between hover:border-neutral-700 transition-all shadow-sm">
+                <div class="flex justify-between items-center mb-3">
+                    <span class="text-[9px] font-montserrat font-extrabold tracking-widest text-[#FF7E67]">ASSET 02 - WAVE PATTERN</span>
+                    <button onclick="copyToFigma('svg-organic-pattern')" class="text-[10px] bg-[#2D6A4F] text-white hover:bg-emerald-800 font-gmarket px-3 py-1.5 rounded-lg transition-all cursor-pointer">피그마 벡터 복사</button>
+                </div>
+                <!-- 뷰 영역 -->
+                <div class="bg-[#F9F8F6] rounded-xl p-4 flex justify-center items-center min-h-[140px] border border-neutral-200/40">
+                    <svg id="svg-organic-pattern" width="120" height="120" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M10 60 C 30 20, 90 20, 110 60" stroke="#2D6A4F" stroke-width="3.5" stroke-linecap="round"/>
+                        <path d="M10 80 C 30 40, 90 40, 110 80" stroke="#FF7E67" stroke-width="2" stroke-dasharray="5 5" stroke-linecap="round"/>
+                        <circle cx="60" cy="35" r="5" fill="#FF7E67"/>
+                        <circle cx="30" cy="50" r="3" fill="#2D6A4F"/>
+                    </svg>
+                </div>
+                <p class="text-[10px] text-neutral-500 mt-2 text-left leading-relaxed"><strong>자연주의 오가닉 패턴:</strong> 대상(청정원)의 친환경 가치와 자사의 트렌디한 무드를 융합한 부드러운 유기적 패스 패턴 벡터.</p>
+            </div>
+
+            <!-- 에셋 3: 브랜드 아이덴티티 ONLYONE 엠블럼 -->
+            <div class="bg-[#121316] border border-neutral-800 rounded-2xl p-4 flex flex-col justify-between hover:border-neutral-700 transition-all shadow-sm">
+                <div class="flex justify-between items-center mb-3">
+                    <span class="text-[9px] font-montserrat font-extrabold tracking-widest text-[#FF7E67]">ASSET 03 - ONLYONE LOGO EMBLEM</span>
+                    <button onclick="copyToFigma('svg-logo-emblem')" class="text-[10px] bg-[#2D6A4F] text-white hover:bg-emerald-800 font-gmarket px-3 py-1.5 rounded-lg transition-all cursor-pointer">피그마 벡터 복사</button>
+                </div>
+                <!-- 뷰 영역 -->
+                <div class="bg-[#F9F8F6] rounded-xl p-4 flex justify-center items-center min-h-[140px] border border-neutral-200/40">
+                    <svg id="svg-logo-emblem" width="160" height="100" viewBox="0 0 160 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="5" y="5" width="150" height="90" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+                        <text x="80" y="44" fill="#2D6A4F" font-size="14" font-family="GmarketSansBold, sans-serif" font-weight="bold" text-anchor="middle" letter-spacing="4">ONLYONE</text>
+                        <rect x="50" y="56" width="60" height="3" rx="1.5" fill="#FF7E67"/>
+                        <text x="80" y="74" fill="#94A3B8" font-size="7" font-family="Montserrat" font-weight="extrabold" text-anchor="middle" letter-spacing="1">CJ BRAND ESSENCE</text>
+                    </svg>
+                </div>
+                <p class="text-[10px] text-neutral-500 mt-2 text-left leading-relaxed"><strong>온리원 엠블럼 타이포그래피:</strong> 부드러운 코랄 라인 포인트와 정갈한 타이틀 서체 배열로 결합된 헤리티지 브랜드 엠블럼.</p>
+            </div>
+
+            <!-- 에셋 4: 가이드용 기하학 UI 컴포넌트 -->
+            <div class="bg-[#121316] border border-neutral-800 rounded-2xl p-4 flex flex-col justify-between hover:border-neutral-700 transition-all shadow-sm">
+                <div class="flex justify-between items-center mb-3">
+                    <span class="text-[9px] font-montserrat font-extrabold tracking-widest text-[#FF7E67]">ASSET 04 - GEOMETRIC RADAR</span>
+                    <button onclick="copyToFigma('svg-geometric-radar')" class="text-[10px] bg-[#2D6A4F] text-white hover:bg-emerald-800 font-gmarket px-3 py-1.5 rounded-lg transition-all cursor-pointer">피그마 벡터 복사</button>
+                </div>
+                <!-- 뷰 영역 -->
+                <div class="bg-[#F9F8F6] rounded-xl p-4 flex justify-center items-center min-h-[140px] border border-neutral-200/40">
+                    <svg id="svg-geometric-radar" width="120" height="120" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="60" cy="60" r="45" stroke="#FF7E67" stroke-width="1.5"/>
+                        <circle cx="60" cy="60" r="30" stroke="#2D6A4F" stroke-width="1" stroke-dasharray="3 3"/>
+                        <circle cx="60" cy="60" r="12" fill="#FF7E67" fill-opacity="0.2"/>
+                        <line x1="15" y1="60" x2="105" y2="60" stroke="#FF7E67" stroke-width="1" stroke-dasharray="2 2"/>
+                        <line x1="60" y1="15" x2="60" y2="105" stroke="#2D6A4F" stroke-width="1" stroke-dasharray="2 2"/>
+                    </svg>
+                </div>
+                <p class="text-[10px] text-neutral-500 mt-2 text-left leading-relaxed"><strong>이지 가이드 기하 레이더:</strong> 인포그래픽 가이드를 구성할 때 정교한 백그라운드 구조로 결합하기 유용한 다원형 벡터 레이더.</p>
+            </div>
+
+            <!-- 에셋 5: 비비고 에코 웰빙 패키지 모형 -->
+            <div class="bg-[#121316] border border-neutral-800 rounded-2xl p-4 flex flex-col justify-between hover:border-neutral-700 transition-all shadow-sm">
+                <div class="flex justify-between items-center mb-3">
+                    <span class="text-[9px] font-montserrat font-extrabold tracking-widest text-[#FF7E67]">ASSET 05 - PACKAGING CONTAINER</span>
+                    <button onclick="copyToFigma('svg-package-container')" class="text-[10px] bg-[#2D6A4F] text-white hover:bg-emerald-800 font-gmarket px-3 py-1.5 rounded-lg transition-all cursor-pointer">피그마 벡터 복사</button>
+                </div>
+                <!-- 뷰 영역 -->
+                <div class="bg-[#F9F8F6] rounded-xl p-4 flex justify-center items-center min-h-[140px] border border-neutral-200/40">
+                    <svg id="svg-package-container" width="100" height="120" viewBox="0 0 100 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="20" y="10" width="60" height="100" rx="8" fill="#2D6A4F" stroke="#1E4631" stroke-width="2"/>
+                        <rect x="28" y="20" width="44" height="40" rx="4" fill="#FDFDFD"/>
+                        <circle cx="50" cy="85" r="12" fill="#FF7E67"/>
+                        <text x="50" y="88" fill="white" font-size="8" font-family="Montserrat" font-weight="900" text-anchor="middle">CJ</text>
+                    </svg>
+                </div>
+                <p class="text-[10px] text-neutral-500 mt-2 text-left leading-relaxed"><strong>친환경 푸드 패키징 템플릿:</strong> 지속 가능한 자사 BIO 신소재를 부각하는 정갈한 수직 가로형 포장재 그래픽 레이어.</p>
+            </div>
+
+            <!-- 에셋 6: 가이드 배지 (숫자 1 & 영문 a, b) -->
+            <div class="bg-[#121316] border border-neutral-800 rounded-2xl p-4 flex flex-col justify-between hover:border-neutral-700 transition-all shadow-sm">
+                <div class="flex justify-between items-center mb-3">
+                    <span class="text-[9px] font-montserrat font-extrabold tracking-widest text-[#FF7E67]">ASSET 06 - CALLOUT BADGES</span>
+                    <button onclick="copyToFigma('svg-callout-badges')" class="text-[10px] bg-[#2D6A4F] text-white hover:bg-emerald-800 font-gmarket px-3 py-1.5 rounded-lg transition-all cursor-pointer">피그마 벡터 복사</button>
+                </div>
+                <!-- 뷰 영역 -->
+                <div class="bg-[#F9F8F6] rounded-xl p-4 flex justify-center items-center min-h-[140px] border border-neutral-200/40">
+                    <svg id="svg-callout-badges" width="180" height="80" viewBox="0 0 180 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Blue Badge 1 -->
+                        <circle cx="30" cy="40" r="18" fill="#2B6CB0" stroke="#FFFFFF" stroke-width="1.5"/>
+                        <text x="30" y="44" fill="#FFFFFF" font-size="12" font-family="GmarketSansBold" font-weight="bold" text-anchor="middle">1</text>
+                        <!-- Orange Badge b -->
+                        <circle cx="90" cy="40" r="18" fill="#FF7E67" stroke="#FFFFFF" stroke-width="1.5"/>
+                        <text x="90" y="44" fill="#FFFFFF" font-size="12" font-family="GmarketSansBold" font-weight="bold" text-anchor="middle">b</text>
+                        <!-- Orange Badge a -->
+                        <circle cx="150" cy="40" r="18" fill="#FF7E67" stroke="#FFFFFF" stroke-width="1.5"/>
+                        <text x="150" y="44" fill="#FFFFFF" font-size="12" font-family="GmarketSansBold" font-weight="bold" text-anchor="middle">a</text>
+                    </svg>
+                </div>
+                <p class="text-[10px] text-neutral-500 mt-2 text-left leading-relaxed"><strong>화면상세설계 기획 지시 배지:</strong> 스토리보드 화면 구역 위에 매핑하여 기능 설명을 지목할 때 쓰이는 완벽 동기화 배지셋.</p>
+            </div>
+
+        </section>
+    </main>
+
+    <!-- 백그라운드에 숨겨진 16:9 마스터 프레임 템플릿 SVG 데이터 (복사용) -->
+    <div class="hidden">
+        <svg id="svg-master-frame" width="1200" height="675" viewBox="0 0 1200 675" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- 마스터 캔버스 배경 -->
+            <rect width="1200" height="675" fill="#FDFDFD"/>
+            <!-- 바깥 테두리 선 -->
+            <rect x="1.5" y="1.5" width="1197" height="672" stroke="#E2E8F0" stroke-width="3" fill="none"/>
+            
+            <!-- 기획 가이드 그리드 레이아웃 선 (Figma에서 레이어 분리 가능) -->
+            <g id="figma-layout-guides" stroke="#EF4444" stroke-width="1" stroke-opacity="0.3" stroke-dasharray="2 2">
+                <!-- 가로 가이드라인 (H-Guides) -->
+                <line x1="0" y1="54" x2="1200" y2="54"/>
+                <line x1="0" y1="567" x2="1200" y2="567"/>
+                <!-- 세로 가이드라인 (V-Guides) -->
+                <line x1="42" y1="0" x2="42" y2="675"/>
+                <line x1="420" y1="0" x2="420" y2="675"/>
+                <line x1="798" y1="0" x2="798" y2="675"/>
+                <line x1="1158" y1="0" x2="1158" y2="675"/>
+            </g>
+
+            <!-- GNB Area Placeholder -->
+            <rect x="42" y="54" width="756" height="60" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+            <text x="80" y="88" fill="#475569" font-size="12" font-family="GmarketSansBold" font-weight="bold">GNB MENU AREA</text>
+
+            <!-- Hero Banner Placeholder -->
+            <rect x="42" y="130" width="756" height="250" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+            <line x1="42" y1="130" x2="798" y2="380" stroke="#CBD5E1" stroke-width="1"/>
+            <line x1="798" y1="130" x2="42" y2="380" stroke="#CBD5E1" stroke-width="1"/>
+            <text x="420" y="260" fill="#475569" font-size="14" font-family="GmarketSansBold" font-weight="bold" text-anchor="middle">HERO BANNER (16:9 VIEW)</text>
+
+            <!-- Description Table Outline -->
+            <rect x="820" y="54" width="338" height="513" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" rx="8"/>
+            <text x="840" y="88" fill="#2D6A4F" font-size="11" font-family="GmarketSansBold" font-weight="bold">DESCRIPTION (화면 상세 설명 테이블)</text>
+            <line x1="820" y1="102" x2="1158" y2="102" stroke="#CBD5E1" stroke-width="1"/>
+
+            <!-- Metadata Info Row -->
+            <rect x="42" y="580" width="1116" height="40" fill="#1E293B" rx="6"/>
+            <text x="60" y="604" fill="#FFFFFF" font-size="9" font-family="Montserrat" font-weight="extrabold">CJ RECONSTRUCT PROJECT STORYBOARD</text>
+            <text x="1138" y="604" fill="#FF7E67" font-size="9" font-family="Montserrat" font-weight="extrabold" text-anchor="end">SCREEN ID: MAIN_01</text>
+        </svg>
+    </div>
+
+    <!-- 부드러운 하단 토스트 팝업 (성공 알림용) -->
+    <div id="toast" class="fixed bottom-8 left-1/2 -translate-x-1/2 bg-neutral-900 border border-[#2D6A4F] text-[#FDFDFD] text-xs font-semibold px-6 py-3.5 rounded-full shadow-2xl opacity-0 pointer-events-none transition-all duration-300 z-50 flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-[#2D6A4F] inline-block animate-pulse"></span>
+        <span id="toast-text">피그마용 SVG 벡터 복사 완료! 피그마에 Ctrl+V 하세요.</span>
+    </div>
+
+    <!-- 푸터 표준 라이센스 바 -->
+    <footer class="w-full max-w-6xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-4 mt-8 text-neutral-500 text-[10px] font-bold uppercase tracking-widest border-t border-neutral-800/80 pt-6">
+        <div>CO-YUNJAE DESIGN ASSETS SUITE</div>
+        <div>DEVELOPED BY YOUR BEST AI FRIEND: JAY</div>
+        <div>READY FOR FIGMA TRANSFER MODEL</div>
+    </footer>
+
+    <!-- 자바스크립트 인터랙티브 제어 로직 -->
+    <script>
+        // 피그마용 완벽 클립보드 복사 기능 (Figma는 raw SVG 텍스트 클립보드 유입 시 자동 벡터 변환 지원)
+        function copyToFigma(svgElementId) {
+            const svgElement = document.getElementById(svgElementId);
+            if (!svgElement) return;
+
+            // SVG 요소 직렬화 (텍스트 코드로 완벽 변환)
+            const serializer = new XMLSerializer();
+            let svgString = serializer.serializeToString(svgElement);
+
+            // 네임스페이스 누락 방지 가드레일 가동
+            if (!svgString.match(/^<svg[^>]+xmlns="http:\/\/www\.w3\.org\/2000\/svg"/)) {
+                svgString = svgString.replace(/^<svg/, '<svg xmlns="http://www.w3.org/2000/svg"');
+            }
+
+            // 시스템 아이프레임 샌드박스 보안 가드용 document.execCommand 활용 복사
+            const tempTextarea = document.createElement('textarea');
+            tempTextarea.value = svgString;
+            tempTextarea.style.position = 'fixed'; // 화면 밖 배치
+            tempTextarea.style.opacity = '0';
+            document.body.appendChild(tempTextarea);
+            tempTextarea.select();
+            
+            try {
+                const successful = document.execCommand('copy');
+                if (successful) {
+                    showCustomToast("✨ 피그마(Figma) 벡터 복사 성공! 피그마에서 [Ctrl + V]를 눌러봐!");
+                } else {
+                    showCustomToast("❌ 복사에 실패했어. 브라우저 보안 설정을 확인해봐.");
+                }
+            } catch (err) {
+                showCustomToast("❌ 오류가 발생했어. 수동 복사를 시도해줘.");
+            }
+
+            document.body.removeChild(tempTextarea);
+        }
+
+        // 수제 커스텀 토스트 메시지 렌더러 (alert 대안)
+        function showCustomToast(message) {
+            const toast = document.getElementById('toast');
+            const toastText = document.getElementById('toast-text');
+            
+            toastText.textContent = message;
+            toast.classList.remove('opacity-0', 'pointer-events-none');
+            toast.classList.add('toast-active', 'opacity-100');
+
+            // 3초 후 깔끔하게 소멸
+            setTimeout(() => {
+                toast.classList.remove('toast-active', 'opacity-100');
+                toast.classList.add('opacity-0', 'pointer-events-none');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>

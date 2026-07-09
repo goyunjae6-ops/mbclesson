@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>HTML 기본구조 설명서 - 초등학생용</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', 'Malgun Gothic', sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f5f5f5;
+            line-height: 1.8;
+        }
+        h1 {
+            color: #ff6b6b;
+            text-align: center;
+            font-size: 2.2em;
+        }
+        h2 {
+            color: #4ecdc4;
+            border-bottom: 3px solid #4ecdc4;
+            padding-bottom: 5px;
+        }
+        .box {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin: 20px 0;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        .code-block {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 10px;
+            overflow-x: auto;
+            font-family: 'Consolas', monospace;
+            font-size: 0.95em;
+        }
+        .tag { color: #ff79c6; }
+        .attr { color: #50fa7b; }
+        .value { color: #f1fa8c; }
+        .text { color: #f8f8f2; }
+        .comment { color: #6272a4; }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+        th {
+            background: #4ecdc4;
+            color: white;
+            padding: 12px;
+            text-align: left;
+        }
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+        }
+        tr:nth-child(even) {
+            background: #f9f9f9;
+        }
+        .emoji {
+            font-size: 1.5em;
+        }
+        .highlight {
+            background: #fff3cd;
+            padding: 15px;
+            border-left: 5px solid #ffc107;
+            border-radius: 5px;
+            margin: 15px 0;
+        }
+        .summary {
+            background: #e8f5e9;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            font-size: 1.2em;
+            color: #2e7d32;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>🏠 HTML의 기본구조</h1>
+    <p style="text-align:center; color:#666;">초등학생도 쉽게 이해하는 웹페이지 설명서</p>
+
+    <div class="box">
+        <h2>📦 HTML은 "집"과 같아요!</h2>
+        <p>HTML은 웹사이트를 만드는 <strong>설계도</strong>예요. 집을 지을 때 기둥, 지붕, 벽이 필요하듯, HTML도 여러 부분으로 이루어져 있어요.</p>
+    </div>
+
+    <div class="box">
+        <h2>🧩 HTML의 기본 뼈대</h2>
+        <div class="code-block">
+<span class="tag">&lt;!DOCTYPE html&gt;</span><br>
+<span class="tag">&lt;html&gt;</span><br>
+&nbsp;&nbsp;<span class="tag">&lt;head&gt;</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="tag">&lt;title&gt;</span><span class="text">나의 첫 웹페이지</span><span class="tag">&lt;/title&gt;</span><br>
+&nbsp;&nbsp;<span class="tag">&lt;/head&gt;</span><br>
+&nbsp;&nbsp;<span class="tag">&lt;body&gt;</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="tag">&lt;h1&gt;</span><span class="text">안녕하세요!</span><span class="tag">&lt;/h1&gt;</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="tag">&lt;p&gt;</span><span class="text">여기는 내용이 들어가는 곳이에요.</span><span class="tag">&lt;/p&gt;</span><br>
+&nbsp;&nbsp;<span class="tag">&lt;/body&gt;</span><br>
+<span class="tag">&lt;/html&gt;</span>
+        </div>
+    </div>
+
+    <div class="box">
+        <h2>🗺️ 각 부분은 뭘까요?</h2>
+        <table>
+            <tr>
+                <th>부분</th>
+                <th>비유</th>
+                <th>설명</th>
+            </tr>
+            <tr>
+                <td><code>&lt;!DOCTYPE html&gt;</code></td>
+                <td><span class="emoji">📋</span> 집의 <strong>주소판</strong></td>
+                <td>"이 문서는 HTML이에요!"라고 알려주는 표시</td>
+            </tr>
+            <tr>
+                <td><code>&lt;html&gt;</code></td>
+                <td><span class="emoji">🧱</span> 집 전체의 <strong>울타리</strong></td>
+                <td>모든 내용을 감싸는 가장 큰 상자</td>
+            </tr>
+            <tr>
+                <td><code>&lt;head&gt;</code></td>
+                <td><span class="emoji">🏠</span> 집의 <strong>지붕 안</strong> (보이지 않는 곳)</td>
+                <td>페이지 제목, 설정 같은 <strong>보이지 않는 정보</strong>를 넣는 곳</td>
+            </tr>
+            <tr>
+                <td><code>&lt;title&gt;</code></td>
+                <td><span class="emoji">🏷️</span> 집의 <strong>이름표</strong></td>
+                <td>브라우저 탭에 보이는 제목</td>
+            </tr>
+            <tr>
+                <td><code>&lt;body&gt;</code></td>
+                <td><span class="emoji">🛋️</span> 집의 <strong>방 안</strong></td>
+                <td>사람들이 실제로 보는 <strong>모든 내용</strong>이 들어가는 곳</td>
+            </tr>
+            <tr>
+                <td><code>&lt;h1&gt;</code></td>
+                <td><span class="emoji">📢</span> 방 안의 <strong>큰 제목</strong></td>
+                <td>"여기가 거실이에요!" 같은 큰 글씨</td>
+            </tr>
+            <tr>
+                <td><code>&lt;p&gt;</code></td>
+                <td><span class="emoji">📝</span> 방 안의 <strong>문단</strong></td>
+                <td>긴 글을 쓰는 곳</td>
+            </tr>
+        </table>
+    </div>
+
+    <div class="box">
+        <h2>🎯 꼭 기억할 점!</h2>
+        <div class="highlight">
+            <ol>
+                <li><strong>태그(Tag)</strong>는 <code>&lt;&gt;</code>로 감싼 글자예요. 예: <code>&lt;html&gt;</code>, <code>&lt;body&gt;</code></li>
+                <li><strong>여는 태그</strong> <code>&lt;태그&gt;</code>와 <strong>닫는 태그</strong> <code>&lt;/태그&gt;</code>가 짝을 이루어요.<br>
+                예: <code>&lt;html&gt;</code>로 시작하면 <code>&lt;/html&gt;</code>로 끝내야 해요!</li>
+                <li><code>&lt;body&gt;</code> 안에 넣은 것만 웹사이트에 <strong>보여요</strong>.</li>
+                <li><code>&lt;head&gt;</code> 안의 내용은 사람 눈에 <strong>안 보여요</strong> (브라우저가 알아서 사용).</li>
+            </ol>
+        </div>
+    </div>
+
+    <div class="summary">
+        <span class="emoji">✨</span> <strong>한 줄 요약</strong> <span class="emoji">✨</span><br><br>
+        <strong>HTML = 집의 설계도!</strong><br>
+        <code>&lt;html&gt;</code>은 울타리, <code>&lt;head&gt;</code>는 지붕 안(설정), <code>&lt;body&gt;</code>는 방 안(보이는 내용)!
+    </div>
+
+    <div class="box" style="text-align:center; margin-top:30px;">
+        <p style="color:#888; font-size:0.9em;">이 파일을 웹 브라우저(Chrome, Edge, Safari 등)에서 열면 예쁘게 보여요!</p>
+        <p style="color:#888; font-size:0.9em;">만든 날짜: 2026년 5월 14일</p>
+    </div>
+
+</body>
+</html>

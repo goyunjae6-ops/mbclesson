@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>초쉬운 CSS! class와 id 완벽 정리</title>
+    <style>
+        body {
+            font-family: 'Nanum Gothic', sans-serif;
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 30px;
+            background-color: #f0f7ff;
+            line-height: 1.6;
+        }
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #2e86de;
+            text-align: center;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        .intro {
+            text-align: center;
+            color: #576574;
+            margin-bottom: 40px;
+        }
+        .card {
+            border: 2px solid #eee;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+        .id-card { border-color: #ff6b6b; background: #fff5f5; }
+        .class-card { border-color: #1dd1a1; background: #f1fcf8; }
+        
+        h2 { margin-top: 0; }
+        .id-card h2 { color: #ee5253; }
+        .class-card h2 { color: #10ac84; }
+
+        .vs-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        .vs-table th, .vs-table td {
+            padding: 15px;
+            border: 1px solid #dcdde1;
+            text-align: center;
+        }
+        .vs-table th { background: #f5f6fa; }
+
+        .code {
+            background: #2f3542;
+            color: #ffffff;
+            padding: 15px;
+            border-radius: 10px;
+            font-family: monospace;
+            display: block;
+            margin: 10px 0;
+        }
+        .point {
+            font-weight: bold;
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>🎨 CSS 꾸미기 대장!</h1>
+    <p class="intro">class(클래스)와 id(아이디)는 어떻게 다를까요?</p>
+
+    <div class="card id-card">
+        <h2>🆔 id : "이름표" (세상에 단 하나!)</h2>
+        <p>친구의 이름이나 우리 집 주소처럼 <strong>딱 한 명에게만</strong> 붙여주는 특별한 표시예요.</p>
+        <ul>
+            <li>기호: <span class="point"># (샵)</span></li>
+            <li>약속: 한 페이지에 같은 이름의 id는 <span class="point">단 하나만</span> 써야 해요!</li>
+        </ul>
+        <div class="code">#my-name { color: red; }</div>
+    </div>
+
+    <div class="card class-card">
+        <h2>👕 class : "단체복" (여러 명!)</h2>
+        <p>축구 팀 옷이나 학교 교복처럼 <strong>여러 명에게 똑같이</strong> 붙여줄 수 있는 표시예요.</p>
+        <ul>
+            <li>기호: <span class="point">. (마침표)</span></li>
+            <li>약속: 같은 class를 가진 친구들이 <span class="point">여러 명</span> 있어도 괜찮아요!</li>
+        </ul>
+        <div class="code">.blue-team { color: blue; }</div>
+    </div>
+
+    <h2>🆚 한눈에 정리!</h2>
+    <table class="vs-table">
+        <tr>
+            <th>구분</th>
+            <th>id (#)</th>
+            <th>class (.)</th>
+        </tr>
+        <tr>
+            <td>비유</td>
+            <td>주민번호 / 이름</td>
+            <td>취미 / 동아리</td>
+        </tr>
+        <tr>
+            <td>개수</td>
+            <td>딱 1개만!</td>
+            <td>여러 개 가능!</td>
+        </tr>
+        <tr>
+            <td>욕심</td>
+            <td>하나만 챙겨요</td>
+            <td>여러 개를 가질 수 있어요</td>
+        </tr>
+    </table>
+
+    <div style="margin-top:40px; padding:20px; background:#f9f9f9; border-radius:10px; text-align:center;">
+        <p><strong>💡 꿀팁!</strong> <br> 보통 여러 번 쓰기 편한 <strong>class</strong>를 더 많이 사용한답니다!</p>
+    </div>
+</div>
+
+</body>
+</html>

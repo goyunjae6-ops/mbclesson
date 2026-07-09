@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <title>gradient의 표현</title>
+    <style>
+      p {
+        padding: 60px;
+      }
+      .g1 {
+        background-image: linear-gradient(red, green, blue);
+      }
+      .g2 {
+        background-image: linear-gradient(to right, red, green, blue);
+      }
+      .g3 {
+        background-image: linear-gradient(45deg, red, green, blue);
+        background-clip: text;
+        color: transparent;
+      }
+      .g4 {
+        background-image: linear-gradient(45deg, red 15%, green 50%, blue 35%);
+      }
+      .g5 {
+        background-image: radial-gradient(red, green, blue);
+      }
+      .g6 {
+        background-image: repeating-linear-gradient(red, green 15%, blue 30%);
+      }
+      .g7 {
+        background: #2a7b9b;
+        background: linear-gradient(90deg, rgba(42, 123, 155, 1) 0%, rgba(87, 199, 133, 1) 31%, rgba(174, 212, 104, 1) 85%, rgba(237, 221, 83, 1) 100%);
+      }
+      .g8 {
+        background: radial-gradient(50% 50% at 50% 50%, #cb30e0 0%, #6f1a7a 100%);
+      }
+      .g9 {
+        background-color: #1c2130;
+        opacity: 0.8;
+        background-image: radial-gradient(#028f76 1.5px, transparent 1.5px), radial-gradient(#028f76 1.5px, #1c2130 1.5px);
+        background-size: 20px 20px;
+        background-position:
+          0 0,
+          10px 10px;
+      }
+      .g10 {
+        background-color: #fffbb7;
+        opacity: 0.8;
+        background-image: radial-gradient(25% 50%, #a6f6af 98%, transparent), radial-gradient(25% 50%, #fffbb7 98%, transparent), repeating-conic-gradient(#a6f6af 0 25%, #fffbb7 0 50%);
+        background-position:
+          30px 0,
+          0 0,
+          0 0;
+        background-size:
+          60px 30px,
+          60px 30px,
+          60px 60px;
+      }
+    </style>
+  </head>
+  <body>
+    <p class="g1">It's impossible not only starting good but also keeping it firm!!</p>
+    <p class="g2">It's impossible not only starting good but also keeping it firm!!</p>
+    <p class="g3">It's impossible not only starting good but also keeping it firm!!</p>
+    <p class="g4">It's impossible not only starting good but also keeping it firm!!</p>
+    <p class="g5">It's impossible not only starting good but also keeping it firm!!</p>
+    <p class="g6">It's impossible not only starting good but also keeping it firm!!</p>
+    <p class="g7">It's impossible not only starting good but also keeping it firm!!</p>
+    <p class="g8">It's impossible not only starting good but also keeping it firm!!</p>
+    <p class="g9">It's impossible not only starting good but also keeping it firm!!</p>
+    <p class="g10">It's impossible not only starting good but also keeping it firm!!</p>
+  </body>
+</html>

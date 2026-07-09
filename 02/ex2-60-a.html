@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <title>float 텍스트 흐름</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+      /* float: 부유하다 */
+      img {
+        width: 150px;
+        float: right;
+        margin-left: 50px;
+      }
+      /* .clear img{
+        clear: right;
+      } */
+      /* .container{ 
+        height: 300px;
+      } */
+       /* clearfix 해줘 */
+       .clear::after{
+        content: '';
+        display: block;
+        clear: both;
+       }
+       .container{margin: 0 0 50px 0;}
+       .container:nth-of-type(2) img{
+        float: left;
+        margin-left: 0;
+        margin-right: 50px;
+       }
+
+       /* 1.요소를 열배치하기
+       2. 1. display:inline-block
+       3.장점: 대상요소에 직접선언 
+       4.단점: 공백문자 생김->서버 배포전 공백문자 모두 삭제(코드 최적화)
+       5. 2.float: :left, :right 
+       6.장점: 대상요소에 직접선언
+       7.단점: 부모, 형제의 크기 인식을 못함.->이것을 해결할려면 부모요소에 clearfix를 해줘야함.*/
+    </style>
+  </head>
+  <body>
+    <div class="container clear">
+      <img src="img/lotus.png" alt="연꽃" />
+      <p>인도가 원산지인 연꽃은 연못 위에 둥둥 떠 있는 수생식물이라는 이미지만 떠올리기 쉽지만, 실은 논이나 늪지의 진흙 속에서도 자라고 관상용뿐만 아니라 식용, 약용으로 쓰이기도 합니다.</p>
+    </div>
+    <div class="container clear">
+      <img src="img/lotus.png" alt="연꽃" />
+      <p>인도가 원산지인 연꽃은 연못 위에 둥둥 떠 있는 수생식물이라는 이미지만 떠올리기 쉽지만, 실은 논이나 늪지의 진흙 속에서도 자라고 관상용뿐만 아니라 식용, 약용으로 쓰이기도 합니다.</p>
+    </div>
+  </body>
+</html>

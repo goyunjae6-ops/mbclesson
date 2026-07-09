@@ -1,0 +1,51 @@
+/* 메인 컨테이너 및 카드 스타일 */
+#container {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 60px 20px;
+}
+
+.action-card {
+    background: var(--card-bg);
+    width: 100%;
+    max-width: 320px; /* 모바일 카드 사이즈 */
+    border-radius: 30px;
+    padding: 24px 16px;
+    box-shadow: var(--shadow);
+    text-align: center;
+    transition: transform 0.3s ease;
+}
+
+/* 반응형: 테블릿 이상에서 약간의 크기 조정 */
+@media (min-width: 768px) {
+    .action-card { max-width: 360px; padding: 32px 24px; }
+}
+
+.card-header { margin-bottom: 24px; }
+.card-header .title { font-size: 18px; font-weight: 700; margin-bottom: 8px; letter-spacing: -0.5px; }
+.card-header .description { font-size: 14px; color: var(--text-sub); opacity: 0.8; }
+
+/* 버튼 리스트 스타일 */
+.action-list li { margin-bottom: 10px; }
+.action-list li:last-child { margin-bottom: 0; }
+
+.btn-action {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    background-color: var(--btn-bg);
+    border-radius: 18px;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-main);
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+.btn-action.highlight { color: var(--accent-red); }
+
+/* Hover & Active Effects */
+.btn-action:hover { background-color: var(--btn-hover); }
+.btn-action:active { transform: scale(0.97); }
+.btn-action:focus { outline: 2px solid #007aff; outline-offset: 2px; }

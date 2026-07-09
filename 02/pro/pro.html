@@ -1,0 +1,609 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CJ제일제당 리뉴얼 크리에이티브 디렉션 무드보드</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Pretendard & Gmarket Sans Web Fonts -->
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css" />
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&display=swap");
+
+      @font-face {
+        font-family: "GmarketSansBold";
+        src: url("https://fastly.jsdelivr.net/gh/projectnoonnu/noonfonts_one@1.0/GmarketSansBold.woff") format("woff");
+        font-weight: 700;
+        font-style: normal;
+      }
+      @font-face {
+        font-family: "GmarketSansMedium";
+        src: url("https://fastly.jsdelivr.net/gh/projectnoonnu/noonfonts_one@1.0/GmarketSansMedium.woff") format("woff");
+        font-weight: 500;
+        font-style: normal;
+      }
+
+      body {
+        font-family:
+          "Pretendard",
+          -apple-system,
+          BlinkMacSystemFont,
+          system-ui,
+          sans-serif;
+        background-color: #1a1a1a;
+        color: #333333;
+        overflow-x: hidden;
+      }
+
+      .gmarket-bold {
+        font-family: "GmarketSansBold", "Montserrat", sans-serif;
+      }
+      .gmarket-medium {
+        font-family: "GmarketSansMedium", sans-serif;
+      }
+
+      /* 3사 벤치마킹 리뉴얼 톤앤매너 컬러맵 정의 */
+      :root {
+        --milky-white: #fdfdfd;
+        --forest-green: #2d6a4f;
+        --sunset-peach: #ff7e67;
+        --slate-gray: #4a5568;
+        --light-gray: #edf2f7;
+      }
+
+      /* 슬라이드 크기 표준 비율 (16:9 HD 규격 수치화) */
+      .slide-container {
+        aspect-ratio: 16 / 9;
+        width: 100%;
+        max-width: 1200px;
+        background-color: var(--milky-white);
+        position: relative;
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        overflow: hidden;
+      }
+
+      /* 빨간색 그리드 가이드라인 레이어 */
+      .guide-line-h {
+        position: absolute;
+        left: 0;
+        right: 0;
+        height: 1.5px;
+        background-color: rgba(239, 68, 68, 0.85);
+        z-index: 50;
+        pointer-events: none;
+        display: none;
+      }
+      .guide-line-v {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        width: 1.5px;
+        background-color: rgba(239, 68, 68, 0.85);
+        z-index: 50;
+        pointer-events: none;
+        display: none;
+      }
+
+      /* 격자 가이드 온 상태일 때 */
+      .guides-active .guide-line-h,
+      .guides-active .guide-line-v {
+        display: block;
+      }
+
+      /* 질감 표현을 위한 노이즈 패턴 */
+      .texture-bg {
+        background-image: radial-gradient(rgba(0, 0, 0, 0.03) 1px, transparent 0);
+        background-size: 8px 8px;
+      }
+    </style>
+  </head>
+  <body class="min-h-screen flex flex-col justify-between p-4 md:p-8">
+    <!-- 탑 컨트롤바 -->
+    <header class="w-full max-w-6xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-4 mb-4 text-white">
+      <div class="flex items-center gap-3">
+        <span class="bg-[#FF7E67] text-white px-3 py-1 rounded-full text-xs font-semibold tracking-wider uppercase">CJ Renewal Strategy</span>
+        <h1 class="text-lg font-bold tracking-tight text-gray-200">크리에이티브 디렉션 무드보드 뷰어</h1>
+      </div>
+      <div class="flex items-center gap-4">
+        <!-- 가이드라인 토글 버튼 (매우 유용) -->
+        <button id="toggleGuides" class="flex items-center gap-2 bg-neutral-800 hover:bg-neutral-700 text-xs text-red-400 font-medium px-4 py-2 rounded-lg border border-red-900/30 transition-all">
+          <span class="w-3 h-3 rounded-full bg-red-500 inline-block animate-pulse"></span>
+          <span>빨간색 가이드라인 그리드 <strong id="guideStatus">OFF</strong></span>
+        </button>
+        <div class="text-xs text-neutral-400">16:9 HD Ratio Layout</div>
+      </div>
+    </header>
+
+    <!-- 메인 슬라이드 액터 영역 -->
+    <main class="w-full flex justify-center items-center my-auto">
+      <div id="slideWrapper" class="slide-container rounded-xl transition-all duration-500 ease-in-out select-none">
+        <!-- 가이드라인 레이아웃 매핑 (이미지상의 빨간 그리드 완전 구현) -->
+        <div class="guide-line-h" style="top: 8%"></div>
+        <div class="guide-line-h" style="top: 84%"></div>
+        <div class="guide-line-v" style="left: 3.5%"></div>
+        <div class="guide-line-v" style="left: 35%"></div>
+        <div class="guide-line-v" style="left: 66.5%"></div>
+        <div class="guide-line-v" style="left: 96.5%"></div>
+
+        <!-- ==================== SLIDE 1: COVER (캡처_3.PNG) ==================== -->
+        <div id="slide1" class="slide-pane absolute inset-0 flex flex-col justify-between p-[4%] transition-opacity duration-500 opacity-100 z-10">
+          <!-- 상단 기하학적 무드 콜라주 배너 (Gray block 대체) -->
+          <div class="w-full h-[50%] bg-[#2D6A4F] rounded-lg overflow-hidden relative flex items-center justify-between p-8 text-white shadow-inner">
+            <div class="absolute inset-0 opacity-10 texture-bg"></div>
+            <div class="relative z-10 max-w-lg">
+              <span class="text-xs font-semibold uppercase tracking-widest text-[#FF7E67] block mb-2">CJ CheilJedang Website Renewal Project</span>
+              <h2 class="text-2xl md:text-3xl gmarket-bold leading-tight">식문화를 디자인하는 글로벌<br />ONLYONE 웰니스 플랫폼</h2>
+            </div>
+            <!-- 추상 그래픽 푸드 아트 (SVG 자제 제작) -->
+            <div class="relative w-48 h-48 opacity-90 hidden md:block">
+              <svg viewBox="0 0 200 200" fill="none" class="w-full h-full transform rotate-12">
+                <!-- 식기 & 잎사귀 오가닉 웰니스 모티브 -->
+                <circle cx="100" cy="100" r="70" fill="#FF7E67" opacity="0.15" />
+                <path d="M60 120 C 80 80, 120 80, 140 120 Z" fill="#FF7E67" />
+                <circle cx="100" cy="100" r="45" fill="#FDFDFD" />
+                <path d="M100 65 C110 80, 110 110, 100 125 C90 110, 90 80, 100 65 Z" fill="#2D6A4F" />
+              </svg>
+            </div>
+          </div>
+
+          <!-- 하단 텍스트 및 서브 인포 (Cover Title) -->
+          <div class="flex flex-col justify-end mt-4">
+            <h1 class="text-[3.8rem] leading-[1.1] text-[#1A202C] tracking-tighter gmarket-bold uppercase">Creative Direction<br />Mood Boards</h1>
+          </div>
+
+          <!-- 푸터 기업 브랜딩 표준 정보 -->
+          <div class="flex justify-between items-center text-[10px] text-gray-500 font-semibold uppercase tracking-wider border-t border-gray-100 pt-2">
+            <div>OUR COMPANY NAME GOES HERE</div>
+            <div>CLIENT: CJ CHEILJEDANG</div>
+            <div>DATE: 2026. 06</div>
+          </div>
+        </div>
+
+        <!-- ==================== SLIDE 2: ABOUT THE BRAND (sdsdsds.PNG) ==================== -->
+        <div id="slide2" class="slide-pane absolute inset-0 flex flex-col justify-between p-[4%] transition-opacity duration-500 opacity-0 z-0 pointer-events-none">
+          <div class="grid grid-cols-12 gap-6 h-[90%] items-stretch">
+            <!-- Left Column: 브랜드 개요 질답 -->
+            <div class="col-span-4 flex flex-col justify-between pr-4">
+              <div>
+                <h2 class="text-2xl gmarket-bold text-[#2D6A4F] border-b-2 border-[#2D6A4F] pb-2 mb-4 uppercase">About The Brand</h2>
+                <p class="text-[11px] text-[#FF7E67] font-semibold mb-4 leading-relaxed">브랜드 비전·미션에 건강한 개요를 작성해 드립니다.</p>
+              </div>
+
+              <div class="space-y-4 text-left">
+                <div>
+                  <h4 class="text-[11px] font-bold text-gray-700">1. 어떤 서비스(가치)를 제안하나요?</h4>
+                  <p class="text-[10px] text-gray-500 leading-normal">기존의 복잡한 대형 마트식 탐색 환경을 걷어내고, 상황 밀착형 개인 맞춤 웰니스를 편안하게 비교 안내하는 감성적인 식탁 가이드를 제안합니다.</p>
+                </div>
+                <div>
+                  <h4 class="text-[11px] font-bold text-gray-700">2. 타겟 고객은 누구인가요?</h4>
+                  <p class="text-[10px] text-gray-500 leading-normal">정보 탐색에 스트레스를 느끼며 건강한 영양 성분 비교와 직관적이고 끊김 없는 실용적인 웰빙 간편 결제를 선호하는 밀레니얼 가구입니다.</p>
+                </div>
+                <div>
+                  <h4 class="text-[11px] font-bold text-gray-700">3. 이 브랜드의 핵심 지향점은 무엇인가요?</h4>
+                  <p class="text-[10px] text-gray-500 leading-normal">자연 친화적 유대감(포레스트 그린)과 트렌디한 식욕 돋움(선셋 피치)을 통해, 헤매지 않는 단순한 웰빙 건강 여정을 선사하는 것입니다.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Column: 4개의 핵심 키워드 카드 -->
+            <div class="col-span-8 grid grid-cols-2 gap-4">
+              <!-- 키워드 1 -->
+              <div class="bg-white border border-gray-100 rounded-xl p-5 flex flex-col justify-between shadow-sm hover:shadow-md hover:border-[#FF7E67] transition-all group">
+                <div class="flex justify-between items-center mb-1">
+                  <span class="text-[10px] font-bold tracking-widest text-[#FF7E67]">KEYWORD 01</span>
+                  <span class="bg-orange-50 text-[#FF7E67] p-1.5 rounded-lg group-hover:bg-[#FF7E67] group-hover:text-white transition-all text-xs">🔍</span>
+                </div>
+                <div>
+                  <h3 class="text-base gmarket-bold text-[#2D6A4F] mb-1">이지 가이드 (Easy-Guide)</h3>
+                  <p class="text-[10.5px] text-gray-500 leading-relaxed">방대한 정보 구조로 인한 복잡한 탐색 단계를 압축하고, 첫 방문자도 대화하듯 원하는 솔루션을 단숨에 도달하도록 유도하는 네비게이션 가이드.</p>
+                </div>
+              </div>
+              <!-- 키워드 2 -->
+              <div class="bg-white border border-gray-100 rounded-xl p-5 flex flex-col justify-between shadow-sm hover:shadow-md hover:border-[#FF7E67] transition-all group">
+                <div class="flex justify-between items-center mb-1">
+                  <span class="text-[10px] font-bold tracking-widest text-[#FF7E67]">KEYWORD 02</span>
+                  <span class="bg-orange-50 text-[#FF7E67] p-1.5 rounded-lg group-hover:bg-[#FF7E67] group-hover:text-white transition-all text-xs">⚖️</span>
+                </div>
+                <div>
+                  <h3 class="text-base gmarket-bold text-[#2D6A4F] mb-1">원뷰 비교 (One-View)</h3>
+                  <p class="text-[10.5px] text-gray-500 leading-relaxed">이탈이나 새로고침 없이 단일 화면에서 가로 슬라이더 형태로 브랜드별 영양 스펙 및 특장점을 투명하고 명확하게 상호 대조하는 정밀 그리드.</p>
+                </div>
+              </div>
+              <!-- 키워드 3 -->
+              <div class="bg-white border border-gray-100 rounded-xl p-5 flex flex-col justify-between shadow-sm hover:shadow-md hover:border-[#FF7E67] transition-all group">
+                <div class="flex justify-between items-center mb-1">
+                  <span class="text-[10px] font-bold tracking-widest text-[#FF7E67]">KEYWORD 03</span>
+                  <span class="bg-orange-50 text-[#FF7E67] p-1.5 rounded-lg group-hover:bg-[#FF7E67] group-hover:text-white transition-all text-xs">💳</span>
+                </div>
+                <div>
+                  <h3 class="text-base gmarket-bold text-[#2D6A4F] mb-1">심리스 D2C (Seamless-D2C)</h3>
+                  <p class="text-[10.5px] text-gray-500 leading-relaxed">스토리와 레시피 페이지에서 바로 장바구니로 인페이지 결제 연동(CJ더마켓 API)을 지원하여 경쟁사의 치명적인 결제 이탈 약점을 보완합니다.</p>
+                </div>
+              </div>
+              <!-- 키워드 4 -->
+              <div class="bg-white border border-gray-100 rounded-xl p-5 flex flex-col justify-between shadow-sm hover:shadow-md hover:border-[#FF7E67] transition-all group">
+                <div class="flex justify-between items-center mb-1">
+                  <span class="text-[10px] font-bold tracking-widest text-[#FF7E67]">KEYWORD 04</span>
+                  <span class="bg-orange-50 text-[#FF7E67] p-1.5 rounded-lg group-hover:bg-[#FF7E67] group-hover:text-white transition-all text-xs">📱</span>
+                </div>
+                <div>
+                  <h3 class="text-base gmarket-bold text-[#2D6A4F] mb-1">마이크로 소셜 (Micro-Social)</h3>
+                  <p class="text-[10.5px] text-gray-500 leading-relaxed">오뚜기의 실용적 레시피 강점을 수용하되, 세련된 비주얼의 숏폼 및 사용자 실시간 생성 콘텐츠(UGC) 피드를 유기적으로 녹여낸 동적 소통 활성화.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 푸터 -->
+          <div class="flex justify-between items-center text-[10px] text-gray-400 font-semibold uppercase tracking-wider border-t border-gray-100 pt-2">
+            <div>CJ WEBPAGE BRANDING RENEWAL GUIDELINE</div>
+            <div>CLIENT: CJ CHEILJEDANG</div>
+            <div>CORE VALUE KEYWORDS MAP</div>
+          </div>
+        </div>
+
+        <!-- ==================== SLIDE 3: MOODBOARD DIRECTION #1 (zdd.PNG) ==================== -->
+        <div id="slide3" class="slide-pane absolute inset-0 flex flex-col justify-between p-[4%] transition-opacity duration-500 opacity-0 z-0 pointer-events-none">
+          <div class="grid grid-cols-12 gap-4 h-[90%] items-stretch">
+            <!-- Left: 디렉션 상세 가이드 기술문구 -->
+            <div class="col-span-4 flex flex-col justify-between text-left pr-2 overflow-y-auto">
+              <div>
+                <h2 class="text-xl gmarket-bold text-[#2D6A4F] border-b-2 border-[#2D6A4F] pb-1.5 mb-3">DIRECTION #1</h2>
+                <span class="bg-orange-50 text-[#FF7E67] px-2 py-0.5 rounded text-[9px] font-bold uppercase tracking-wider">Natural Mild & Warm</span>
+              </div>
+              <div class="space-y-3 mt-3 text-[10px] text-gray-600">
+                <p><strong>OVERVIEW:</strong> 오뚜기의 친근함과 대상의 자연주의 웰빙 강점을 고해상도 에디토리얼 레이아웃과 미세 모션으로 세련되게 재해석하여 시각적 투박함을 극복합니다.</p>
+                <p><strong>TYPOGRAPHY:</strong> 기하학적이고 젊은 타이틀 서체인 Gmarket Sans와 최고 가독성의 본고딕 계열 Pretendard 조합으로 정보 접근성을 극대화합니다.</p>
+                <p><strong>COLOUR PALETTE:</strong> Milky White(#FDFDFD) 바탕에 Forest Mild Green(#2D6A4F)으로 건강함을, Sunset Peach(#FF7E67)로 트렌디한 CTA 강조 효과를 구현합니다.</p>
+                <p><strong>IMAGERY:</strong> 고품격 오가닉 푸드 스타일링 화보와 따뜻한 햇살이 드는 주방 라이프스타일을 시네마틱 프레임으로 매치합니다.</p>
+              </div>
+            </div>
+
+            <!-- Right: 복잡한 무드보드 격자 배정 (zdd.PNG 레이아웃 완벽 카피) -->
+            <div class="col-span-8 grid grid-cols-3 grid-rows-3 gap-3">
+              <!-- 1행 1열: Pattern (오가닉 라인 일러스트레이션 아트) -->
+              <div class="bg-stone-50 border border-gray-100 rounded-lg p-3 flex flex-col justify-between shadow-xs">
+                <span class="text-[8px] font-bold text-gray-400 uppercase tracking-wider">Pattern & Graphic</span>
+                <div class="flex justify-center my-1">
+                  <svg class="w-12 h-12 text-[#2D6A4F]" viewBox="0 0 100 100" fill="none">
+                    <path d="M20,50 Q40,20 60,50 T100,50" stroke="currentColor" stroke-width="3" fill="none" />
+                    <path d="M10,70 Q30,40 50,70 T90,70" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 3" fill="none" />
+                  </svg>
+                </div>
+                <p class="text-[8.5px] text-gray-500 leading-tight">유기적인 곡선 그래픽 패턴</p>
+              </div>
+
+              <!-- 1행 2열: Typography Sample -->
+              <div class="bg-white border border-gray-100 rounded-lg p-3 flex flex-col justify-between shadow-xs text-left">
+                <span class="text-[8px] font-bold text-gray-400 uppercase tracking-wider">Typography Sample</span>
+                <div class="my-auto">
+                  <h4 class="text-xs gmarket-bold text-[#2D6A4F]">Gmarket Sans B</h4>
+                  <p class="text-[9px] text-gray-600 mt-1">Pretendard Medium 본문</p>
+                </div>
+                <span class="text-[8px] text-gray-400">KO/EN Web Font Standard</span>
+              </div>
+
+              <!-- 1행 3열: Illustration / Packaging Element -->
+              <div class="bg-white border border-gray-100 rounded-lg p-3 flex flex-col justify-between shadow-xs">
+                <span class="text-[8px] font-bold text-gray-400 uppercase tracking-wider">Minimal Packaging SVG</span>
+                <div class="flex justify-center items-center my-1 bg-[#FDFDFD] py-1 rounded border border-gray-50">
+                  <!-- 미니 비비고 만두 팩 아트 -->
+                  <svg class="w-10 h-10" viewBox="0 0 60 80">
+                    <rect x="10" y="10" width="40" height="60" rx="3" fill="#2D6A4F" />
+                    <rect x="15" y="15" width="30" height="25" rx="2" fill="#FDFDFD" />
+                    <circle cx="30" cy="55" r="8" fill="#FF7E67" />
+                    <text x="30" y="58" fill="#white" font-size="6" text-anchor="middle" font-family="sans-serif">CJ</text>
+                  </svg>
+                </div>
+                <p class="text-[8.5px] text-gray-500">지속 가능한 친환경 지향 패키지</p>
+              </div>
+
+              <!-- 2행 1열: Lifestyle Imagery (cozy warm table) -->
+              <div class="row-span-2 bg-[#EDF2F7] rounded-lg relative overflow-hidden flex flex-col justify-between p-3 text-white">
+                <!-- 실제 감성 푸드테이블 일러스트 그래픽 백그라운드 -->
+                <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-black/20 z-10"></div>
+                <div class="absolute inset-0 z-0 bg-cover bg-center" style="background-image: url(&quot;https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=500&q=80&quot;)"></div>
+                <span class="text-[8px] font-bold text-gray-300 uppercase tracking-wider relative z-20">Lifestyle Imagery</span>
+                <div class="relative z-20 mt-auto">
+                  <h5 class="text-xs gmarket-bold text-[#FF7E67]">안락하고 트렌디한 식탁</h5>
+                  <p class="text-[8.5px] text-gray-300 leading-tight mt-1">자연광이 가득한 밀레니얼 가구의 현대적인 홈밀</p>
+                </div>
+              </div>
+
+              <!-- 2행 2열: Color Swatches 4개 (인터랙티브 테스터) -->
+              <div class="col-span-1 row-span-1 grid grid-cols-2 gap-1.5 p-1.5 bg-neutral-50 rounded-lg border border-gray-100">
+                <!-- Milky White -->
+                <div class="bg-[#FDFDFD] border border-gray-200 rounded p-1 flex flex-col justify-between cursor-pointer hover:scale-105 transition-all" onclick="alert('Milky White Color Code: #FDFDFD')">
+                  <span class="text-[7px] font-bold text-gray-700">Milky</span>
+                  <span class="text-[7px] text-gray-400">#FDFDFD</span>
+                </div>
+                <!-- Forest Green -->
+                <div class="bg-[#2D6A4F] text-white rounded p-1 flex flex-col justify-between cursor-pointer hover:scale-105 transition-all" onclick="alert('Forest Mild Green Color Code: #2D6A4F')">
+                  <span class="text-[7px] font-bold">Forest</span>
+                  <span class="text-[7px] text-green-200">#2D6A4F</span>
+                </div>
+                <!-- Sunset Peach -->
+                <div class="bg-[#FF7E67] text-white rounded p-1 flex flex-col justify-between cursor-pointer hover:scale-105 transition-all" onclick="alert('Sunset Peach Color Code: #FF7E67')">
+                  <span class="text-[7px] font-bold">Peach</span>
+                  <span class="text-[7px] text-orange-100">#FF7E67</span>
+                </div>
+                <!-- Deep Slate -->
+                <div class="bg-[#2D3748] text-white rounded p-1 flex flex-col justify-between cursor-pointer hover:scale-105 transition-all" onclick="alert('Deep Slate Gray Color Code: #2D3748')">
+                  <span class="text-[7px] font-bold">Slate</span>
+                  <span class="text-[7px] text-gray-400">#2D3748</span>
+                </div>
+              </div>
+
+              <!-- 2행 3열: Logo Concept ( warm ONLYONE ) -->
+              <div class="bg-white border border-gray-100 rounded-lg p-3 flex flex-col justify-between shadow-xs">
+                <span class="text-[8px] font-bold text-gray-400 uppercase tracking-wider">Logo Concept</span>
+                <div class="my-auto text-center">
+                  <h3 class="text-sm font-bold text-[#2D6A4F] tracking-widest gmarket-bold">ONLYONE</h3>
+                  <div class="w-12 h-1 bg-[#FF7E67] mx-auto mt-1 rounded-full"></div>
+                </div>
+                <span class="text-[8px] text-gray-400 text-center">로고 배치 및 가이드라인 제안</span>
+              </div>
+
+              <!-- 3행 2열: 추가 그래픽스 (Illustration) -->
+              <div class="bg-[#FDFDFD] border border-gray-100 rounded-lg p-3 flex flex-col justify-between shadow-xs">
+                <span class="text-[8px] font-bold text-gray-400 uppercase tracking-wider">Graphic Element</span>
+                <div class="flex justify-center items-center my-1">
+                  <svg class="w-12 h-12 text-[#FF7E67]" viewBox="0 0 100 100">
+                    <circle cx="50" cy="50" r="30" fill="none" stroke="currentColor" stroke-width="2" />
+                    <circle cx="50" cy="50" r="15" fill="currentColor" opacity="0.2" />
+                    <line x1="10" y1="50" x2="90" y2="50" stroke="currentColor" stroke-width="1" stroke-dasharray="2" />
+                  </svg>
+                </div>
+                <p class="text-[8.5px] text-gray-500 leading-tight">정량 가이드 지침 컴포넌트</p>
+              </div>
+
+              <!-- 3행 3열: Texture (Warm organic canvas) -->
+              <div class="bg-amber-50 rounded-lg p-3 flex flex-col justify-between shadow-xs relative overflow-hidden">
+                <div class="absolute inset-0 opacity-20 texture-bg"></div>
+                <span class="text-[8px] font-bold text-amber-800 uppercase tracking-wider relative z-10">Texture / 텍스처</span>
+                <div class="my-auto relative z-10">
+                  <p class="text-[10px] text-amber-900 gmarket-medium leading-tight">내추럴 오가닉<br />캔버스 촉감의 감성</p>
+                </div>
+                <span class="text-[8px] text-amber-700 relative z-10">Warm Canvas Grain</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 푸터 -->
+          <div class="flex justify-between items-center text-[10px] text-gray-400 font-semibold uppercase tracking-wider border-t border-gray-100 pt-2">
+            <div>DIRECTION 01 MOOD BOARD</div>
+            <div>CLIENT: CJ CHEILJEDANG</div>
+            <div>CREATIVE BRAND STYLE SHEET</div>
+          </div>
+        </div>
+
+        <!-- ==================== SLIDE 4: DIRECTION #2 PROTOTYPE (qazxdfcgvf.PNG) ==================== -->
+        <div id="slide4" class="slide-pane absolute inset-0 flex flex-col justify-between p-[4%] transition-opacity duration-500 opacity-0 z-0 pointer-events-none">
+          <div class="grid grid-cols-12 gap-4 h-[90%] items-stretch">
+            <!-- Left: 라이트웨이트 기술 & 효율 요약 -->
+            <div class="col-span-4 flex flex-col justify-between text-left pr-2 overflow-y-auto">
+              <div>
+                <h2 class="text-xl gmarket-bold text-[#2D6A4F] border-b-2 border-[#2D6A4F] pb-1.5 mb-3">DIRECTION #2</h2>
+                <span class="bg-orange-50 text-[#FF7E67] px-2 py-0.5 rounded text-[9px] font-bold uppercase tracking-wider">Lightweight UI & Seamless</span>
+              </div>
+              <div class="space-y-3 mt-3 text-[10px] text-gray-600">
+                <p><strong>OVERVIEW:</strong> 기존 자사의 방대한 비즈니스(IR, ESG) 데이터 노이즈를 걷어내고, 철저히 소비자 경험(맛, 라이프스타일) 중심으로 정돈된 압축형 스마트 레이아웃입니다.</p>
+                <p><strong>EASY-GUIDE UX:</strong> 첫 방문자가 헤매지 않도록 상단 고정 통합 가이드 네비게이션과 가로 스펙 원뷰(One-view) 카드를 핵심 컴포넌트로 활용합니다.</p>
+                <p><strong>D2C INTEGRATION:</strong> 레시피나 웰빙 스토리 감상 중 별도의 탭 이탈 없이 한 번에 자사몰 장바구니로 물건을 담을 수 있는 연동 버튼을 UI 곳곳에 배치합니다.</p>
+              </div>
+            </div>
+
+            <!-- Right: 와이어프레임 & 프로토타입 테스터 (qazxdfcgvf.PNG 완벽 렌더링) -->
+            <div class="col-span-8 flex flex-col gap-3">
+              <!-- 상단 가로 4색상 세련된 팔레트 -->
+              <div class="grid grid-cols-4 gap-2 h-[12%]">
+                <div class="bg-[#FDFDFD] border border-gray-200 rounded-lg flex items-center justify-between px-3">
+                  <span class="text-[9px] font-bold text-gray-700">Milky White</span>
+                  <span class="text-[9px] text-gray-400">#FDFDFD</span>
+                </div>
+                <div class="bg-[#2D6A4F] rounded-lg flex items-center justify-between px-3 text-white">
+                  <span class="text-[9px] font-bold">Forest Green</span>
+                  <span class="text-[9px] text-green-200">#2D6A4F</span>
+                </div>
+                <div class="bg-[#FF7E67] rounded-lg flex items-center justify-between px-3 text-white">
+                  <span class="text-[9px] font-bold">Sunset Peach</span>
+                  <span class="text-[9px] text-orange-100">#FF7E67</span>
+                </div>
+                <div class="bg-[#97999B] rounded-lg flex items-center justify-between px-3 text-white">
+                  <span class="text-[9px] font-bold">Slate Gray</span>
+                  <span class="text-[9px] text-gray-200">#97999B</span>
+                </div>
+              </div>
+
+              <!-- 중앙 대형 원뷰 UI 프로토타입 시뮬레이터 -->
+              <div class="bg-gray-50 rounded-lg p-3 flex-1 flex flex-col justify-between border border-gray-200 overflow-hidden shadow-inner relative">
+                <!-- 미니 인터랙티브 브라우저 디자인 모형 -->
+                <div class="bg-white rounded border border-gray-100 h-full p-2 flex flex-col justify-between text-left">
+                  <!-- 미니 헤더 GNB -->
+                  <div class="flex justify-between items-center border-b border-gray-100 pb-1.5 text-[8px]">
+                    <span class="font-bold text-[#2D6A4F] tracking-widest gmarket-bold">CJ CHEILJEDANG</span>
+                    <div class="flex gap-2 text-gray-400 font-medium">
+                      <span class="text-[#FF7E67] font-semibold border-b border-[#FF7E67]">이지가이드</span>
+                      <span>원뷰비교</span>
+                      <span>심리스마켓</span>
+                      <span>브랜드스토리</span>
+                    </div>
+                    <span class="bg-[#2D6A4F] text-white px-2 py-0.5 rounded-[3px] text-[7px] cursor-pointer">CJ더마켓 연동</span>
+                  </div>
+
+                  <!-- 원뷰 간편 스펙 비교 슬라이더 영역 -->
+                  <div class="my-2">
+                    <div class="flex justify-between items-center mb-1">
+                      <h5 class="text-[9px] font-bold text-[#2D6A4F] gmarket-medium">🔍 원뷰(One-View) 즉시 비교 스마트 카드</h5>
+                      <span class="text-[7px] text-[#FF7E67]">※ 가로 슬라이딩으로 한눈에 비교 가능</span>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2">
+                      <!-- 비교 카드 1 -->
+                      <div class="border border-orange-100 bg-orange-50/20 rounded p-2 flex flex-col justify-between">
+                        <div class="flex justify-between items-start">
+                          <span class="bg-[#2D6A4F] text-white text-[7px] px-1 py-0.5 rounded">베스트</span>
+                          <span class="text-[8px] font-bold text-gray-700">비비고 왕교자</span>
+                        </div>
+                        <p class="text-[7px] text-gray-400 mt-1 leading-tight">얇고 쫄깃한 만두피와 가득 찬 고기 육즙의 환상적 조화</p>
+                        <div class="flex justify-between items-center mt-2 pt-1.5 border-t border-orange-100/50">
+                          <span class="text-[8px] font-bold text-[#FF7E67]">10,480원</span>
+                          <button class="bg-[#FF7E67] text-white text-[7px] px-2 py-0.5 rounded cursor-pointer hover:bg-[#ff6950]" onclick="alert('비비고 왕교자가 CJ더마켓 통합 장바구니에 담겼습니다! (Seamless D2C 완료)')">바로담기</button>
+                        </div>
+                      </div>
+                      <!-- 비교 카드 2 -->
+                      <div class="border border-gray-100 rounded p-2 flex flex-col justify-between bg-white">
+                        <div class="flex justify-between items-start">
+                          <span class="bg-gray-200 text-gray-600 text-[7px] px-1 py-0.5 rounded">신제품</span>
+                          <span class="text-[8px] font-bold text-gray-700">비비고 수제만둣집 만두</span>
+                        </div>
+                        <p class="text-[7px] text-gray-400 mt-1 leading-tight">손으로 직접 빚은 듯한 큼직한 형상과 담백한 풍미의 일품식</p>
+                        <div class="flex justify-between items-center mt-2 pt-1.5 border-t border-gray-100">
+                          <span class="text-[8px] font-bold text-[#2D6A4F]">11,200원</span>
+                          <button class="bg-[#2D6A4F] text-white text-[7px] px-2 py-0.5 rounded cursor-pointer hover:bg-green-800" onclick="alert('비비고 수제만둣집 만두가 CJ더마켓 통합 장바구니에 담겼습니다!')">바로담기</button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- 미니 하단 숏폼 소셜 피드 알림 -->
+                  <div class="bg-neutral-50 rounded p-1.5 flex justify-between items-center text-[7.5px] border border-gray-100">
+                    <span class="text-gray-500">🔥 실시간 숏폼 레시피: <strong>"15분 완성 초간단 만두 전골 웰빙 레시피"</strong></span>
+                    <span class="text-[#FF7E67] font-semibold flex items-center gap-0.5">댓글 42개 참여 <strong class="text-gray-300">|</strong> 구경가기 →</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 하단 상세 카테고리 구성 (Typography & Texture) -->
+              <div class="grid grid-cols-2 gap-3 h-[20%]">
+                <div class="bg-white border border-gray-100 rounded-lg p-2.5 flex flex-col justify-between text-left">
+                  <span class="text-[8px] font-bold text-gray-400 uppercase tracking-wider">Typography Sample</span>
+                  <h4 class="text-xs gmarket-bold text-[#2D6A4F] leading-tight">Gmarket Sans Bold</h4>
+                  <p class="text-[8.5px] text-gray-500">본문 글꼴은 가독성을 최고로 보증하는 Pretendard Medium을 사용합니다.</p>
+                </div>
+                <div class="bg-stone-50 rounded-lg p-2.5 flex flex-col justify-between text-left relative overflow-hidden">
+                  <div class="absolute inset-0 opacity-10 texture-bg"></div>
+                  <span class="text-[8px] font-bold text-gray-400 uppercase tracking-wider">UI Texture</span>
+                  <h4 class="text-xs font-semibold text-gray-700 leading-tight">밀레니얼 라이프스타일 웰니스</h4>
+                  <span class="text-[8px] text-gray-400">Warm Organic Canvas Texture 적용</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 푸터 -->
+          <div class="flex justify-between items-center text-[10px] text-gray-400 font-semibold uppercase tracking-wider border-t border-gray-100 pt-2">
+            <div>DIRECTION 02 PROTOTYPE SCREEN</div>
+            <div>CLIENT: CJ CHEILJEDANG</div>
+            <div>HIGH-FIDELITY WIREFRAME DECK</div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- 바텀 네비게이션 컨트롤러 -->
+    <footer class="w-full max-w-6xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-4 mt-4 text-white">
+      <!-- 슬라이드 번호 인디케이터 -->
+      <div class="flex gap-2">
+        <button onclick="goToSlide(1)" class="nav-dot w-8 h-2 rounded-full bg-[#FF7E67] transition-all" id="dot1"></button>
+        <button onclick="goToSlide(2)" class="nav-dot w-2 h-2 rounded-full bg-neutral-700 hover:bg-neutral-600 transition-all" id="dot2"></button>
+        <button onclick="goToSlide(3)" class="nav-dot w-2 h-2 rounded-full bg-neutral-700 hover:bg-neutral-600 transition-all" id="dot3"></button>
+        <button onclick="goToSlide(4)" class="nav-dot w-2 h-2 rounded-full bg-neutral-700 hover:bg-neutral-600 transition-all" id="dot4"></button>
+      </div>
+
+      <!-- 슬라이드 타이틀 뷰어 및 넘기기 버튼 -->
+      <div class="flex items-center gap-4">
+        <span class="text-xs text-neutral-400 font-semibold" id="slideTitle">Slide 1: 리뉴얼 크리에이티브 커버 슬라이드</span>
+        <div class="flex gap-2">
+          <button onclick="prevSlide()" class="bg-neutral-800 hover:bg-neutral-700 text-white px-4 py-2 rounded-lg text-xs font-semibold transition-all">이전 슬라이드</button>
+          <button onclick="nextSlide()" class="bg-[#FF7E67] hover:bg-[#ff6950] text-white px-4 py-2 rounded-lg text-xs font-semibold transition-all">다음 슬라이드</button>
+        </div>
+      </div>
+    </footer>
+
+    <!-- 자바스크립트 인터랙티브 액션 스크립트 -->
+    <script>
+      let currentSlide = 1;
+      const totalSlides = 4;
+
+      const slideTitles = {
+        1: "Slide 1: 리뉴얼 크리에이티브 커버 슬라이드 (캡처_3.PNG)",
+        2: "Slide 2: 핵심 키워드 4선 및 브랜드 소개 (sdsdsds.PNG)",
+        3: "Slide 3: Natural Mild & Warm 무드보드 디렉션 (zdd.PNG)",
+        4: "Slide 4: 이지비교 & 심리스 D2C 프로토타입 시연 (qazxdfcgvf.PNG)",
+      };
+
+      // 빨간색 그리드 가이드라인 실시간 토글 (가장 유용)
+      const toggleBtn = document.getElementById("toggleGuides");
+      const slideWrapper = document.getElementById("slideWrapper");
+      const guideStatus = document.getElementById("guideStatus");
+
+      toggleBtn.addEventListener("click", () => {
+        const isActive = slideWrapper.classList.toggle("guides-active");
+        guideStatus.textContent = isActive ? "ON" : "OFF";
+        toggleBtn.classList.toggle("bg-red-950", isActive);
+        toggleBtn.classList.toggle("border-red-500", isActive);
+      });
+
+      function updateSlideUI() {
+        // 모든 슬라이드 판넬 투명도 및 레이어 초기화
+        for (let i = 1; i <= totalSlides; i++) {
+          const pane = document.getElementById(`slide${i}`);
+          if (i === currentSlide) {
+            pane.style.opacity = "1";
+            pane.style.zIndex = "10";
+            pane.style.pointerEvents = "auto";
+          } else {
+            pane.style.opacity = "0";
+            pane.style.zIndex = "0";
+            pane.style.pointerEvents = "none";
+          }
+
+          // 바텀 인디케이터 도트 스타일 활성화
+          const dot = document.getElementById(`dot${i}`);
+          if (i === currentSlide) {
+            dot.className = "nav-dot w-8 h-2 rounded-full bg-[#FF7E67] transition-all";
+          } else {
+            dot.className = "nav-dot w-2 h-2 rounded-full bg-neutral-700 hover:bg-neutral-600 transition-all";
+          }
+        }
+
+        // 슬라이드 제목 정보 업데이트
+        document.getElementById("slideTitle").textContent = slideTitles[currentSlide];
+      }
+
+      function nextSlide() {
+        if (currentSlide < totalSlides) {
+          currentSlide++;
+        } else {
+          currentSlide = 1; // 무한 로테이션
+        }
+        updateSlideUI();
+      }
+
+      function prevSlide() {
+        if (currentSlide > 1) {
+          currentSlide--;
+        } else {
+          currentSlide = totalSlides; // 역무한 로테이션
+        }
+        updateSlideUI();
+      }
+
+      function goToSlide(num) {
+        currentSlide = num;
+        updateSlideUI();
+      }
+
+      // 키보드 좌우 화살표 키로 슬라이드 조작 연동
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowRight") {
+          nextSlide();
+        } else if (e.key === "ArrowLeft") {
+          prevSlide();
+        }
+      });
+    </script>
+  </body>
+</html>
+```eof
