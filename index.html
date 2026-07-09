@@ -3,56 +3,137 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Action Menu | UI Prototype</title>
-    <!-- CSS 연결 -->
-    <link rel="stylesheet" href="css/reset.css">
-    <link rel="stylesheet" href="css/common.css">
-    <link rel="stylesheet" href="css/main.css">
+    <title>MBCLesson Project Home</title>
+    <style>
+        :root {
+            color-scheme: light;
+            --bg: #f4f7fb;
+            --card: #ffffff;
+            --text: #1f2937;
+            --muted: #6b7280;
+            --accent: #2563eb;
+            --accent-2: #0f766e;
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: linear-gradient(135deg, #eef4ff 0%, var(--bg) 100%);
+            color: var(--text);
+        }
+        .wrap {
+            max-width: 980px;
+            margin: 0 auto;
+            padding: 48px 20px 64px;
+        }
+        .hero {
+            background: var(--card);
+            border-radius: 20px;
+            padding: 32px;
+            box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+            margin-bottom: 24px;
+        }
+        h1 {
+            margin: 0 0 10px;
+            font-size: 32px;
+        }
+        .hero p {
+            margin: 0;
+            color: var(--muted);
+            line-height: 1.6;
+            font-size: 16px;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 18px;
+        }
+        .card {
+            background: var(--card);
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 10px 24px rgba(15, 23, 42, 0.06);
+        }
+        .card h2 {
+            margin-top: 0;
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+        .card p {
+            margin: 0 0 12px;
+            color: var(--muted);
+            line-height: 1.5;
+            font-size: 14px;
+        }
+        ul {
+            padding-left: 18px;
+            margin: 0;
+        }
+        li {
+            margin-bottom: 8px;
+        }
+        a {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 600;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+        .badge {
+            display: inline-block;
+            margin-bottom: 12px;
+            padding: 6px 10px;
+            border-radius: 999px;
+            background: #dbeafe;
+            color: #1d4ed8;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+        }
+    </style>
 </head>
 <body>
-
-    <!-- 헤더 영역 (레거시 표준 구조) -->
-    <header class="header">
-        <div class="inner">
-            <h1 class="logo">Home</h1>
-            <nav class="gnb">
-                <span class="icon-code">&lt;/&gt;</span>
-            </nav>
-        </div>
-    </header>
-
-    <!-- 메인 콘텐츠 영역 -->
-    <main id="container">
-        <section class="action-section">
-            <article class="action-card">
-                <!-- 카드 헤더 -->
-                <div class="card-header">
-                    <h2 class="title">A Short Title Is Best</h2>
-                    <p class="description">A description should be a short, complete sentence.</p>
-                </div>
-
-                <!-- 카드 바디 (버튼 리스트) -->
-                <div class="card-body">
-                    <ul class="action-list">
-                        <li><button type="button" class="btn-action highlight" data-action="1">Action 1</button></li>
-                        <li><button type="button" class="btn-action" data-action="2">Action 2</button></li>
-                        <li><button type="button" class="btn-action" data-action="3">Action 3</button></li>
-                        <li><button type="button" class="btn-action" data-action="4">Action 4</button></li>
-                        <li><button type="button" class="btn-action" data-action="5">Action 5</button></li>
-                        <li><button type="button" class="btn-action" data-action="6">Action 6</button></li>
-                        <li><button type="button" class="btn-action" data-action="7">Action 7</button></li>
-                    </ul>
-                </div>
-            </article>
+    <div class="wrap">
+        <section class="hero">
+            <span class="badge">GitHub Pages</span>
+            <h1>MBCLesson 프로젝트 홈</h1>
+            <p>이 페이지는 GitHub Pages에서 바로 열릴 수 있도록 정리한 메인 인덱스입니다. 학습 예제, 참고 문서, 이미지 폴더를 한눈에 확인할 수 있습니다.</p>
         </section>
-    </main>
 
-    <!-- 푸터 영역 -->
-    <footer class="footer">
-        <p>&copy; 2026 UI Design Lab. All rights reserved.</p>
-    </footer>
+        <div class="grid">
+            <section class="card">
+                <h2>학습 예제</h2>
+                <p>HTML/CSS/JavaScript 예제 파일을 바로 열어볼 수 있습니다.</p>
+                <ul>
+                    <li><a href="01/ex1-10.html">01 / ex1-10.html</a></li>
+                    <li><a href="02/ex2-1.html">02 / ex2-1.html</a></li>
+                    <li><a href="03-1/ex3-1.html">03-1 / ex3-1.html</a></li>
+                </ul>
+            </section>
 
-    <!-- JavaScript 연결 -->
-    <script src="js/script.js"></script>
+            <section class="card">
+                <h2>문서 및 참고 자료</h2>
+                <p>프로젝트와 관련된 문서와 추가 페이지입니다.</p>
+                <ul>
+                    <li><a href="docs/html_basic.html">docs / html_basic.html</a></li>
+                    <li><a href="figma-mcp/index.html">figma-mcp / index.html</a></li>
+                    <li><a href="html/index.html">html / index.html</a></li>
+                </ul>
+            </section>
+
+            <section class="card">
+                <h2>폴더 바로가기</h2>
+                <p>이미지와 보조 자료가 담긴 폴더입니다.</p>
+                <ul>
+                    <li><a href="images/">images</a></li>
+                    <li><a href="path/">path</a></li>
+                    <li><a href="photo/">photo</a></li>
+                    <li><a href="prompts/">prompts</a></li>
+                </ul>
+            </section>
+        </div>
+    </div>
 </body>
 </html>
